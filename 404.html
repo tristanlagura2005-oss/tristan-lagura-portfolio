@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>
+    /* GitHub Pages serves this file for any missing path, at any depth.
+       Point relative URLs back at the site root so assets and links resolve. */
+    (function () {
+      var m = location.pathname.match(/^(.*?\/tristan-lagura-portfolio\/)/);
+      var base = document.createElement('base');
+      base.href = m ? m[1] : location.origin + '/';
+      document.head.appendChild(base);
+    }());
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1F3FD1">
+  <title>Page not found | Tristan Lagura</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <style>
+    @font-face { font-family: "Unbounded"; src: url("assets/fonts/unbounded-latin-wght.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+    @font-face { font-family: "Figtree"; src: url("assets/fonts/figtree-latin-wght.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; min-height: 100dvh;
+      display: grid; place-items: center; padding: 20px;
+      background: #f5f6fa; color: #2a3350;
+      font: 17px/1.6 "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    main {
+      width: min(720px, 100%);
+      padding: clamp(28px, 7vw, 64px);
+      border-radius: 28px;
+      background: #1f3fd1; color: #fff;
+    }
+    .code { margin: 0; color: #ffe15a; font: 700 clamp(4.5rem, 20vw, 8rem)/0.9 "Unbounded", "Arial Black", sans-serif; letter-spacing: -0.05em; }
+    h1 { margin: 24px 0 12px; font: 650 clamp(1.5rem, 5vw, 2.25rem)/1.15 "Unbounded", "Arial Black", sans-serif; letter-spacing: -0.02em; }
+    p { margin: 0 0 28px; color: #e1e7ff; max-width: 46ch; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    a {
+      min-height: 48px; display: inline-flex; align-items: center;
+      padding: 10px 22px; border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.55);
+      color: #fff; font-weight: 700; text-decoration: none;
+    }
+    a.primary { background: #ffe15a; border-color: #ffe15a; color: #121a33; }
+    a:focus-visible { outline: 3px solid #ffe15a; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="code" aria-hidden="true">404</p>
+    <h1>This page doesn't exist</h1>
+    <p>The link may be outdated or mistyped. Everything on the portfolio is on the home page.</p>
+    <div class="actions">
+      <a class="primary" href="./">Go to the portfolio</a>
+      <a href="./#work">See selected work</a>
+    </div>
+  </main>
+</body>
+</html>

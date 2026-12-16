@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tristanlagura2005-oss.github.io/tristan-lagura-portfolio/sitemap.xml
