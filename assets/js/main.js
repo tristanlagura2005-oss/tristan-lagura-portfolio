@@ -46,13 +46,18 @@
     .filter(Boolean);
 
   if ('IntersectionObserver' in window && tracked.length) {
+    // Sections currently crossing the middle band of the viewport. When none
+    // do (for example back at the hero), no nav link is marked current.
+    const inBand = new Set();
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        navLinks.forEach((link) => {
-          if (link.getAttribute('href') === `#${entry.target.id}`) link.setAttribute('aria-current', 'true');
-          else link.removeAttribute('aria-current');
-        });
+        if (entry.isIntersecting) inBand.add(entry.target);
+        else inBand.delete(entry.target);
+      });
+      const current = tracked.find((section) => inBand.has(section));
+      navLinks.forEach((link) => {
+        if (current && link.getAttribute('href') === `#${current.id}`) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
       });
     }, { rootMargin: '-40% 0px -55% 0px' });
     tracked.forEach((section) => io.observe(section));
