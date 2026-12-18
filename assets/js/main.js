@@ -34,7 +34,7 @@
         toggle.focus();
       }
     });
-    window.matchMedia('(min-width: 960px)').addEventListener('change', (event) => {
+    window.matchMedia('(min-width: 900px)').addEventListener('change', (event) => {
       if (event.matches) setNav(false);
     });
   }
@@ -145,7 +145,7 @@
     root.classList.add('no-js');
   }
 
-  /* ---------- Header border once the page scrolls ---------- */
+  /* ---------- Header gets a background once the page scrolls ---------- */
   const header = document.querySelector('.site-header');
   if (header) {
     // Read scroll position once per frame, never during startup layout.
@@ -154,6 +154,119 @@
     const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
+  }
+
+  /* ---------- Product field: one square for each of the 37,000 products ----------
+     Starts scattered and sorts itself the first time it is seen. The button
+     mixes and re-sorts. With reduced motion it is simply drawn in order. */
+  const field = document.querySelector('[data-product-field]');
+  const sortButton = document.querySelector('[data-sort-toggle]');
+  const ctx = field && field.getContext && field.getContext('2d');
+
+  if (ctx) {
+    const COUNT = 37000;
+    const DURATION = 2400;
+    const COLORS = ['#e1ecd5', '#dfdcb9', '#dfc99b', '#e2b17f', '#e09a5e', '#dd8143', '#e0642a', '#d94a12'];
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const scatter = new Uint32Array(COUNT); // cell each product sits in when mixed
+    const lag = new Float32Array(COUNT);    // small per-product delay
+    for (let i = 0; i < COUNT; i++) { scatter[i] = i; lag[i] = Math.random(); }
+    const shuffle = () => {
+      for (let i = COUNT - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const t = scatter[i]; scatter[i] = scatter[j]; scatter[j] = t;
+      }
+    };
+    shuffle();
+
+    let pitch = 4, rows = 1, frame = 0;
+    let progress = still.matches ? 1 : 0; // 0 mixed, 1 in order
+    let sorted = still.matches;
+
+    // Writing pixels directly keeps 37,000 moving squares smooth on modest phones.
+    let image = null, pixels = null;
+    const rgba = COLORS.map((hex) => {
+      const n = parseInt(hex.slice(1), 16);
+      return (255 << 24 | (n & 255) << 16 | (n >> 8 & 255) << 8 | n >> 16) >>> 0;
+    });
+
+    function draw() {
+      const size = Math.max(1, Math.round(pitch * 0.76));
+      const width = field.width;
+      const perColor = COUNT / COLORS.length;
+      pixels.fill(0);
+      for (let i = 0; i < COUNT; i++) {
+        let t = progress * 1.7 - (i / COUNT) * 0.5 - lag[i] * 0.2;
+        t = t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t);
+        const from = scatter[i];
+        const x0 = (from / rows) | 0, y0 = from % rows;
+        const x1 = (i / rows) | 0, y1 = i % rows;
+        const x = ((x0 + (x1 - x0) * t) * pitch) | 0;
+        const y = ((y0 + (y1 - y0) * t) * pitch) | 0;
+        const color = rgba[(i / perColor) | 0];
+        for (let row = 0; row < size; row++) {
+          const at = (y + row) * width + x;
+          for (let col = 0; col < size; col++) pixels[at + col] = color;
+        }
+      }
+      ctx.putImageData(image, 0, 0);
+    }
+
+    function layout() {
+      const width = field.clientWidth;
+      if (!width) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      const w = Math.round(width * dpr);
+      const ratio = width < 600 ? 1.05 : 0.26; // height wanted, relative to width
+      pitch = Math.max(2, Math.round(Math.sqrt((w * w * ratio) / COUNT)));
+      const cols = Math.floor(w / pitch);
+      rows = Math.ceil(COUNT / cols);
+      field.width = cols * pitch;
+      field.height = rows * pitch;
+      image = ctx.createImageData(field.width, field.height);
+      pixels = new Uint32Array(image.data.buffer);
+      draw();
+    }
+
+    function run(toSorted) {
+      sorted = toSorted;
+      if (sortButton) sortButton.textContent = sorted ? 'Mix them up' : 'Put them in order';
+      cancelAnimationFrame(frame);
+      if (still.matches) { progress = sorted ? 1 : 0; draw(); return; }
+      let last = 0;
+      const step = (now) => {
+        const dt = last ? Math.min(now - last, 120) : 0;
+        last = now;
+        progress = Math.min(1, Math.max(0, progress + (sorted ? dt : -dt * 1.6) / DURATION));
+        draw();
+        if (progress !== (sorted ? 1 : 0)) frame = requestAnimationFrame(step);
+      };
+      frame = requestAnimationFrame(step);
+    }
+
+    let lastWidth = 0;
+    const onResize = () => {
+      if (field.clientWidth !== lastWidth) { lastWidth = field.clientWidth; layout(); }
+    };
+    onResize();
+    window.addEventListener('resize', onResize);
+
+    if (sortButton) {
+      sortButton.hidden = false;
+      sortButton.textContent = sorted ? 'Mix them up' : 'Put them in order';
+      sortButton.addEventListener('click', () => {
+        if (sorted && progress === 1) shuffle();
+        run(!sorted);
+      });
+    }
+    if (!sorted) {
+      if ('IntersectionObserver' in window) {
+        const seen = new IntersectionObserver((entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) { seen.disconnect(); if (!sorted) run(true); }
+        }, { threshold: 0.45 });
+        seen.observe(field);
+      } else run(true);
+    }
   }
 
   /* ---------- Footer year ---------- */

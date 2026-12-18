@@ -14,43 +14,37 @@
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#1F3FD1">
+  <meta name="theme-color" content="#E1ECD5">
   <title>Page not found | Tristan Lagura</title>
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <style>
-    @font-face { font-family: "Unbounded"; src: url("assets/fonts/unbounded-latin-wght.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+    @font-face { font-family: "Bricolage Grotesque"; src: url("assets/fonts/bricolage-grotesque-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
     @font-face { font-family: "Figtree"; src: url("assets/fonts/figtree-latin-wght.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
     *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0; min-height: 100vh; min-height: 100dvh;
-      display: grid; place-items: center; padding: 20px;
-      background: #f5f6fa; color: #2a3350;
-      font: 17px/1.6 "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+      display: grid; place-items: center; padding: 32px 20px;
+      background: linear-gradient(180deg, #e1ecd5 0%, #dcd3ad 30%, #e2b17f 62%, #d97f42 100%) fixed;
+      color: #2b2729; text-align: center;
+      font: 18px/1.5 "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
     }
-    main {
-      width: min(720px, 100%);
-      padding: clamp(28px, 7vw, 64px);
-      border-radius: 28px;
-      background: #1f3fd1; color: #fff;
-    }
-    .code { margin: 0; color: #ffe15a; font: 700 clamp(4.5rem, 20vw, 8rem)/0.9 "Unbounded", "Arial Black", sans-serif; letter-spacing: -0.05em; }
-    h1 { margin: 24px 0 12px; font: 650 clamp(1.5rem, 5vw, 2.25rem)/1.15 "Unbounded", "Arial Black", sans-serif; letter-spacing: -0.02em; }
-    p { margin: 0 0 28px; color: #e1e7ff; max-width: 46ch; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    img { display: block; width: auto; height: min(38vh, 320px); margin: 0 auto 28px; }
+    h1 { margin: 0 auto 16px; max-width: 12ch; font: 700 clamp(2.75rem, 10vw, 6.5rem)/0.92 "Bricolage Grotesque", "Arial Black", sans-serif; letter-spacing: -0.05em; }
+    p { margin: 0 auto 28px; max-width: 40ch; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
     a {
       min-height: 48px; display: inline-flex; align-items: center;
-      padding: 10px 22px; border-radius: 999px;
-      border: 2px solid rgba(255, 255, 255, 0.55);
-      color: #fff; font-weight: 700; text-decoration: none;
+      padding: 10px 22px; border-radius: 999px; border: 1.5px solid #2b2729;
+      color: #2b2729; font-weight: 700; text-decoration: none;
     }
-    a.primary { background: #ffe15a; border-color: #ffe15a; color: #121a33; }
-    a:focus-visible { outline: 3px solid #ffe15a; outline-offset: 3px; }
+    a.primary { background: #2b2729; color: #fff; }
+    a:focus-visible { outline: 3px solid #2b2729; outline-offset: 3px; }
   </style>
 </head>
 <body>
   <main>
-    <p class="code" aria-hidden="true">404</p>
-    <h1>This page doesn't exist</h1>
+    <img src="assets/img/hero/price-tag-460.webp" width="460" height="615" alt="">
+    <h1>This page doesn’t exist</h1>
     <p>The link may be outdated or mistyped. Everything on the portfolio is on the home page.</p>
     <div class="actions">
       <a class="primary" href="./">Go to the portfolio</a>

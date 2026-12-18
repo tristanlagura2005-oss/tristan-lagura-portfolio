@@ -1,10 +1,10 @@
 # Tristan Lagura — Portfolio
 
-Personal portfolio of Tristan Lagura, Digital Marketing & E-Commerce Virtual Assistant.
+Personal portfolio of Tristan Lagura, general virtual assistant and teacher.
 
 Live site: https://tristanlagura2005-oss.github.io/tristan-lagura-portfolio/
 
-It is a static site: plain HTML, CSS, and a small vanilla JavaScript file. There is no build step, no framework, no tracking, and no external requests. The Unbounded and Figtree fonts (SIL Open Font License) are self-hosted.
+It is a static site: plain HTML, CSS, and a small vanilla JavaScript file. There is no build step, no framework, no tracking, and no external requests. The Bricolage Grotesque and Figtree fonts (SIL Open Font License) are self-hosted.
 
 ## Structure
 
@@ -15,9 +15,9 @@ robots.txt, sitemap.xml
 .nojekyll             Serve files as-is on GitHub Pages
 assets/
   css/styles.css
-  js/main.js          Mobile menu and case-study dialogs
-  fonts/              Unbounded and Figtree variable fonts + license
-  img/                Profile, project, teaching, and social images (JPG + WebP)
+  js/main.js          Mobile menu, case-study dialogs, and the product-sorting field
+  fonts/              Bricolage Grotesque and Figtree + license
+  img/                Hero, profile, project, teaching, and social images
   docs/               CV PDF
 ```
 
@@ -44,7 +44,15 @@ GitHub Pages, deploying from a branch:
 ## Editing content
 
 - **Text and case studies:** `index.html`. Each case study is a `<dialog class="case">` inside the Work section. Without JavaScript the same content shows inline, so nothing is duplicated.
-- **Missing content:** search `index.html` for `data-placeholder`. Each one marks a spot waiting for a real quote, link, or file. Replace the placeholder block, or delete it, before sharing widely.
+- **Still to add:** these are not shown on the site until the real content exists.
+  - A quote from the manager at Vcita, and one from a freelance client, each with permission (add a References section).
+  - Shopify case study: a manager-approved statement or a live collection link.
+  - Automation case study: a sanitized code sample, or a before-and-after of a batch job.
+  - Promotional graphics case study: links to where each graphic is used on the live store, if permitted.
+  - Teaching case study: a short quote from the cooperating teacher or demonstration panel, with permission.
+  - Admin case study: a sanitized page from the 10-page research report.
+  - A marketing sample: a social post, caption set, mockup, or short video ad.
 - **CV:** replace `assets/docs/tristan-lagura-cv.pdf`, keeping the file name.
 - **Images:** export sanitized copies only (no account details, customer data, or private URLs), as JPG and WebP, and keep `width`/`height` attributes accurate.
+- **Classroom photos:** blur every recognizable learner before adding a photo to `assets/img/teaching/`. Never commit the originals.
 - **URL change:** update the canonical, Open Graph, Twitter, and JSON-LD URLs in `index.html`, plus `robots.txt` and `sitemap.xml`.
